@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1b130e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Estante">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>Estante</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#1b130e;color:#f1e6d3;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+ background:radial-gradient(120% 60% at 50% 0,#2d2018 0,#1b130e 70%) fixed}
+header{padding:16px 16px 6px}
+h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
+.sub{font-size:12px;color:#a8947c;margin-top:2px}
+.bar{position:sticky;top:0;z-index:5;padding:8px 12px 10px;background:linear-gradient(#1b130e 70%,#1b130e00)}
+.bar input{width:100%;padding:10px 14px;border-radius:12px;border:1px solid #3d2c20;background:#2a1d15;color:#f1e6d3;font-size:16px;outline:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:6px 12px;border-radius:999px;border:1px solid #3d2c20;background:#2a1d15;color:#cdb99f;font-size:13px}
+.chip.on{background:#d9a441;color:#2a1a08;border-color:#d9a441;font-weight:600}
+#shelf{padding:6px 10px 40px}
+.row{position:relative;margin-bottom:26px;padding-top:6px}
+.books{display:flex;align-items:flex-end;gap:3px;padding:0 6px;min-height:150px}
+.board{height:14px;border-radius:2px;background:linear-gradient(#8a5a33,#5e3a1f 60%,#3f2512);box-shadow:0 8px 14px #0009,inset 0 1px 0 #b98757}
+.tag{position:absolute;right:10px;bottom:-19px;font-size:10px;letter-spacing:1.5px;color:#8f7a63}
+.spine{flex:none;position:relative;border:0;padding:0;border-radius:2px 2px 1px 1px;cursor:pointer;color:#f6ead5;
+ background:linear-gradient(90deg,#0004,#fff1 18%,#0000 40%,#0003 100%),var(--c);
+ box-shadow:inset 0 0 0 1px #0003,1px 0 2px #0006;transition:transform .15s}
+.spine:active{transform:translateY(-6px)}
+.spine span{position:absolute;top:10px;bottom:22px;left:50%;width:1.3em;margin-left:-.65em;writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ font-size:12px;line-height:1.3em;font-weight:700;text-shadow:0 1px 1px #0008}
+.spine span i{font-style:normal;opacity:.7;font-weight:400}
+.spine b{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:10px;color:#ffd978}
+.spine.nl{filter:saturate(.45) brightness(.9)}
+.spine::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:#ffffff40}
+.vazio{padding:40px 20px;text-align:center;color:#8f7a63}
+/* overlay */
+#ov{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:flex-start;
+ padding:calc(env(safe-area-inset-top) + 28px) 18px 24px;overflow-y:auto;perspective:1100px;background:#000c;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#ov.on{display:flex}
+#x{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:20px;z-index:25}
+#cv{flex:none;border-radius:6px;position:relative;overflow:hidden;box-shadow:0 20px 50px #000c,inset 0 0 0 1px #fff2;transform-origin:center;
+ display:flex;flex-direction:column;justify-content:space-between;padding:18px;background:var(--c2)}
+#cv.real::after{display:none}
+#cv::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff3 0,#fff0 30%,#0004 100%);pointer-events:none}
+#cv .a{font-size:14px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+#cv .t{font-size:clamp(22px,7vw,32px);font-weight:800;line-height:1.05;text-shadow:0 2px 6px #0007}
+#cv .y{font-size:13px;opacity:.8}
+#info{width:min(100%,420px);margin-top:20px;font-size:15px}
+.st{font-size:26px;color:#ffd978;letter-spacing:2px}
+.st small{font-size:15px;color:#cdb99f;letter-spacing:0;margin-left:8px}
+.st.vz{font-size:15px;color:#8f7a63;letter-spacing:0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pill{padding:5px 11px;border-radius:999px;background:#ffffff1c;font-size:13px}
+.pill.g{background:#3f7a45}.pill.b{background:#37608f}.pill.o{background:#8a5a22}
+#info p{margin:10px 0 0;color:#e2d3bb;line-height:1.4}
+#info .dt{font-size:12px;color:#a8947c;margin-top:8px}
+</style>
+</head>
+<body>
+<header><h1>Minha estante</h1><div class="sub" id="sub"></div></header>
+<div class="bar">
+ <input id="q" type="search" placeholder="Buscar banda ou álbum" autocomplete="off" autocapitalize="off">
+ <div class="chips" id="chips"></div>
+</div>
+<div id="shelf"></div>
+<div id="ov"><button id="x" aria-label="Fechar">×</button><div id="cv"></div><div id="info"></div></div>
+
+<script>
+// [artista, álbum, status, nota, flac, ano, rodada, obs, dataOuvi]
+const D=[
+["Spirit Adrift","Infinite Illumination","Ouvi",4,"Sim",2026,"Rodada 1","Curti. Último disco da banda","08/12/2026",""],
+["Karnivool","In Verses","Ouvi",4.5,"Sim",2026,"Rodada 1","Curti",""],
+["Trivium","Crown in the Grave","Ouvi",5,"Sim",2026,"Rodada 3","Curti. Começar por Crown in the Grave",""],
+["Edu Falaschi","MI'RAJ","Ouvi",4,"Não quero",2026,"Rodada 3","Rock brasileiro. Fecha a trilogia do Vera Cruz. Começar por Unchained",""],
+["Skindred","You Got This","Ouvi",3.5,"Não quero",2026,"Rodada 3","Aposta (ragga metal, mais leve). Começar por You Got This",""],
+["Fates Warning","Parallels","Ouvi",3.5,"Não quero",1991,"Rodada 3","Começar por Point of View. Tem James LaBrie (Dream Theater) no backing de Life in Still Water",""],
+["Soen","Lotus","Ouvi",4,"Não quero",2019,"Rodada 3","Começar por Martyrs",""],
+["Triosphere","Oceans Above, Stars Below","Ouvi",5,"Sim",2026,"Sua indicação","Curti. Veio do Angry Metal Guy",""],
+["At The Gates","The Ghost of a Future Dead","Ouvi",4,"Sim",2026,"Sua indicação","Curti. Melodeath com vocal gutural, despedida do Tomas Lindberg",""],
+["Imminence","Axis Mundi","Ouvi",4,"Não quero",2026,"Rodada 4","Metalcore sinfônico com refrão forte e vocal limpo/gutural. Começar por Crestfallen",""],
+["Khemmis","Khemmis","Ouvi",4.5,"Não quero",2026,"Rodada 4","Doom/heavy clássico com vocal limpo e solos duplos. Começar por Beneath the Scythe",""],
+["Tungsten","Ashes","Ouvi",4.5,"Sim",2026,"Rodada 4","Power metal sueco com refrão. Começar por Bite My Tongue",""],
+["Seventh Wonder","Mercy Falls","Ouvi",5,"Sim",2008,"Rodada 4","Prog/power concept (homem em coma). Começar por Welcome to Mercy Falls",""],
+["Evergrey","In Search of Truth","Ouvi",3.5,"Não quero",2001,"Rodada 4","Prog metal concept (abdução alienígena). Começar por The Masterplan","08/12/2026"],
+["Urne","Setting Fire to the Sky","Ouvi",5,"Quero baixar",2026,"Rodada 5","Metal moderno com vocal limpo e gritado e refrão grande, influência de Metallica. Começar por The Spirit, Alive",""],
+["Adriana Calcanhotto","Público","Ouvi",4.5,"Sim",null,"","",""]
+];
+const UPDATED="11/12/2026";
+const FILTROS=[["Todos",()=>true],["5★",d=>d[3]===5],["4,5★ ou mais",d=>d[3]>=4.5],["4★ ou mais",d=>d[3]>=4],["Com FLAC",d=>d[4]==="Sim"]];
+let fi=0,q="";
+const $=s=>document.querySelector(s), shelf=$("#shelf"), ov=$("#ov"), cv=$("#cv"), info=$("#info");
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+const virg=n=>String(n).replace(".",",");
+const stars=n=>"★".repeat(Math.floor(n))+(n%1?"½":"");
+const sorted=D.map((d,i)=>({d,i})).sort((a,b)=>a.d[0].localeCompare(b.d[0],"pt")||a.d[1].localeCompare(b.d[1],"pt"));
+
+function look(d){const h=hash(d[0]+d[1]);const hue=h%360,sat=35+(h>>3)%30,l=24+(h>>5)%12;
+ return{hue,w:40+(h>>7)%16,h:150+(h>>11)%40,c:`hsl(${hue} ${sat}% ${l}%)`,c2:`linear-gradient(150deg,hsl(${hue} ${sat+10}% ${l+14}%),hsl(${(hue+40)%360} ${sat}% ${l-6}%))`}}
+
+function render(){
+ const list=sorted.filter(({d})=>FILTROS[fi][1](d)&&(!q||norm(d[0]+" "+d[1]).includes(norm(q))));
+ $("#sub").textContent=`${list.length} de ${D.length} com nota · atualizado em ${UPDATED}`;
+ shelf.innerHTML="";
+ if(!list.length){shelf.innerHTML='<div class="vazio">Nenhum álbum aqui.</div>';return}
+ const W=shelf.clientWidth-32;let rows=[[]],used=0;
+ for(const it of list){const l=look(it.d);if(used+l.w+3>W&&rows[rows.length-1].length){rows.push([]);used=0}rows[rows.length-1].push(it);used+=l.w+3}
+ for(const r of rows){
+  const row=document.createElement("div");row.className="row";
+  const books=document.createElement("div");books.className="books";
+  for(const it of r){const d=it.d,l=look(d);
+   const b=document.createElement("button");b.className="spine"+(d[2]==="Ouvi"?"":" nl");
+   b.style.cssText=`width:${l.w}px;height:${l.h}px;--c:${l.c}`;b.setAttribute("aria-label",d[0]+" — "+d[1]);
+   const s=document.createElement("span");s.textContent=d[0];const y=document.createElement("i");y.textContent=" · "+d[1];s.append(y);b.append(s);
+   if(d[3]!=null){const n=document.createElement("b");n.textContent=virg(d[3]);b.append(n)}
+   b.onclick=()=>open(it,b);books.append(b)}
+  const board=document.createElement("div");board.className="board";
+  const tag=document.createElement("div");tag.className="tag";
+  const a=r[0].d[0][0].toUpperCase(),z=r[r.length-1].d[0][0].toUpperCase();tag.textContent=a===z?a:a+" – "+z;
+  row.append(books,board,tag);shelf.append(row)}
+}
+FILTROS.forEach((f,i)=>{const c=document.createElement("button");c.className="chip"+(i?"":" on");c.textContent=f[0];
+ c.onclick=()=>{fi=i;document.querySelectorAll(".chip").forEach((x,j)=>x.classList.toggle("on",j===i));render()};$("#chips").append(c)});
+$("#q").oninput=e=>{q=e.target.value.trim();render()};
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!cur)render()},150)});
+
+let cur=null;
+function open(it,el){
+ const d=it.d,l=look(d);cur={el};
+ const S=Math.round(Math.min(innerWidth*.74,300,innerHeight*.4));
+ cv.style.cssText=`width:${S}px;height:${S}px;background:${d[9]?`url(${d[9]}) center/cover`:l.c2}`;
+ cv.innerHTML="";
+ const a=document.createElement("div");a.className="a";a.textContent=d[0];
+ const t=document.createElement("div");t.className="t";t.textContent=d[1];
+ const y=document.createElement("div");y.className="y";y.textContent=d[5]||"";
+ const mid=document.createElement("div");mid.append(t);if(d[9]){cv.classList.add("real")}else{cv.classList.remove("real");cv.append(a,mid,y)}
+ info.innerHTML="";
+ const st=document.createElement("div");
+ if(d[3]!=null){st.className="st";st.textContent=stars(d[3]);const s=document.createElement("small");s.textContent=virg(d[3])+" de 5";st.append(s)}
+ else{st.className="st vz";st.textContent="Ainda sem nota"}
+ const pills=document.createElement("div");pills.className="pills";
+ const add=(txt,k)=>{if(!txt)return;const p=document.createElement("span");p.className="pill "+(k||"");p.textContent=txt;pills.append(p)};
+ add(d[2],d[2]==="Ouvi"?"g":"");
+ if(d[4])add(d[4]==="Sim"?"FLAC: tenho":"FLAC: "+d[4].toLowerCase(),d[4]==="Sim"?"g":d[4]==="Quero baixar"?"b":"o");
+ add(d[6]);
+ const p=document.createElement("p");p.textContent=d[7];
+ info.append(st,pills,p);
+ if(d[8]){const dt=document.createElement("div");dt.className="dt";dt.textContent="Ouvi em "+d[8];info.append(dt)}
+ ov.classList.add("on");ov.scrollTop=0;
+ const r=el.getBoundingClientRect(),f=cv.getBoundingClientRect();
+ el.style.visibility="hidden";
+ const tr=`translate(${r.left+r.width/2-f.left-f.width/2}px,${r.top+r.height/2-f.top-f.height/2}px) scale(${r.width/f.width},${r.height/f.height})`;
+ cur.tr=tr;
+ cv.animate([{transform:tr+" rotateY(75deg)",opacity:.6},{transform:"none",opacity:1}],{duration:560,easing:"cubic-bezier(.2,.85,.25,1)"});
+ info.animate([{opacity:0,transform:"translateY(28px)"},{opacity:1,transform:"none"}],{duration:380,delay:260,fill:"backwards",easing:"ease-out"});
+ ov.animate([{opacity:0},{opacity:1}],{duration:260});
+}
+function close(){
+ if(!cur)return;const el=cur.el;cur=null;
+ const r=el.getBoundingClientRect(),f=cv.getBoundingClientRect();
+ const tr=`translate(${r.left+r.width/2-f.left-f.width/2}px,${r.top+r.height/2-f.top-f.height/2}px) scale(${r.width/f.width},${r.height/f.height})`;
+ info.animate([{opacity:1},{opacity:0}],{duration:150,fill:"forwards"});
+ const a=cv.animate([{transform:"none",opacity:1},{transform:tr+" rotateY(75deg)",opacity:.6}],{duration:420,easing:"cubic-bezier(.5,0,.75,.2)",fill:"forwards"});
+ ov.animate([{opacity:1},{opacity:0}],{duration:420,fill:"forwards"});
+ a.onfinish=()=>{ov.classList.remove("on");el.style.visibility="";cv.getAnimations().forEach(x=>x.cancel());ov.getAnimations().forEach(x=>x.cancel());info.getAnimations().forEach(x=>x.cancel())};
+}
+$("#x").onclick=close;
+ov.addEventListener("click",e=>{if(e.target===ov)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+render();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
