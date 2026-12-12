@@ -76,22 +76,22 @@ h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
 <script>
 // [artista, álbum, status, nota, flac, ano, rodada, obs, dataOuvi]
 const D=[
-["Spirit Adrift","Infinite Illumination","Ouvi",4,"Sim",2026,"Rodada 1","Curti. Último disco da banda","08/12/2026",""],
-["Karnivool","In Verses","Ouvi",4.5,"Sim",2026,"Rodada 1","Curti",""],
-["Trivium","Crown in the Grave","Ouvi",5,"Sim",2026,"Rodada 3","Curti. Começar por Crown in the Grave",""],
+["Spirit Adrift","Infinite Illumination","Ouvi",4,"Sim",2026,"Rodada 1","Curti. Último disco da banda","08/12/2026","capas/spirit-adrift-infinite-illumination.jpg"],
+["Karnivool","In Verses","Ouvi",4.5,"Sim",2026,"Rodada 1","Curti","","capas/karnivool-in-verses.jpg"],
+["Trivium","Crown in the Grave","Ouvi",5,"Sim",2026,"Rodada 3","Curti. Começar por Crown in the Grave","","capas/trivium-crown-in-the-grave.jpg"],
 ["Edu Falaschi","MI'RAJ","Ouvi",4,"Não quero",2026,"Rodada 3","Rock brasileiro. Fecha a trilogia do Vera Cruz. Começar por Unchained",""],
-["Skindred","You Got This","Ouvi",3.5,"Não quero",2026,"Rodada 3","Aposta (ragga metal, mais leve). Começar por You Got This",""],
-["Fates Warning","Parallels","Ouvi",3.5,"Não quero",1991,"Rodada 3","Começar por Point of View. Tem James LaBrie (Dream Theater) no backing de Life in Still Water",""],
-["Soen","Lotus","Ouvi",4,"Não quero",2019,"Rodada 3","Começar por Martyrs",""],
-["Triosphere","Oceans Above, Stars Below","Ouvi",5,"Sim",2026,"Sua indicação","Curti. Veio do Angry Metal Guy",""],
-["At The Gates","The Ghost of a Future Dead","Ouvi",4,"Sim",2026,"Sua indicação","Curti. Melodeath com vocal gutural, despedida do Tomas Lindberg",""],
-["Imminence","Axis Mundi","Ouvi",4,"Não quero",2026,"Rodada 4","Metalcore sinfônico com refrão forte e vocal limpo/gutural. Começar por Crestfallen",""],
-["Khemmis","Khemmis","Ouvi",4.5,"Não quero",2026,"Rodada 4","Doom/heavy clássico com vocal limpo e solos duplos. Começar por Beneath the Scythe",""],
-["Tungsten","Ashes","Ouvi",4.5,"Sim",2026,"Rodada 4","Power metal sueco com refrão. Começar por Bite My Tongue",""],
-["Seventh Wonder","Mercy Falls","Ouvi",5,"Sim",2008,"Rodada 4","Prog/power concept (homem em coma). Começar por Welcome to Mercy Falls",""],
-["Evergrey","In Search of Truth","Ouvi",3.5,"Não quero",2001,"Rodada 4","Prog metal concept (abdução alienígena). Começar por The Masterplan","08/12/2026"],
-["Urne","Setting Fire to the Sky","Ouvi",5,"Quero baixar",2026,"Rodada 5","Metal moderno com vocal limpo e gritado e refrão grande, influência de Metallica. Começar por The Spirit, Alive",""],
-["Adriana Calcanhotto","Público","Ouvi",4.5,"Sim",null,"","",""]
+["Skindred","You Got This","Ouvi",3.5,"Não quero",2026,"Rodada 3","Aposta (ragga metal, mais leve). Começar por You Got This","","capas/skindred-you-got-this.jpg"],
+["Fates Warning","Parallels","Ouvi",3.5,"Não quero",1991,"Rodada 3","Começar por Point of View. Tem James LaBrie (Dream Theater) no backing de Life in Still Water","","capas/fates-warning-parallels.jpg"],
+["Soen","Lotus","Ouvi",4,"Não quero",2019,"Rodada 3","Começar por Martyrs","","capas/soen-lotus.jpg"],
+["Triosphere","Oceans Above, Stars Below","Ouvi",5,"Sim",2026,"Sua indicação","Curti. Veio do Angry Metal Guy","","capas/triosphere-oceans-above-stars-below.jpg"],
+["At The Gates","The Ghost of a Future Dead","Ouvi",4,"Sim",2026,"Sua indicação","Curti. Melodeath com vocal gutural, despedida do Tomas Lindberg","","capas/at-the-gates-the-ghost-of-a-future-dead.jpg"],
+["Imminence","Axis Mundi","Ouvi",4,"Não quero",2026,"Rodada 4","Metalcore sinfônico com refrão forte e vocal limpo/gutural. Começar por Crestfallen","","capas/imminence-axis-mundi.jpg"],
+["Khemmis","Khemmis","Ouvi",4.5,"Não quero",2026,"Rodada 4","Doom/heavy clássico com vocal limpo e solos duplos. Começar por Beneath the Scythe","","capas/khemmis-khemmis.jpg"],
+["Tungsten","Ashes","Ouvi",4.5,"Sim",2026,"Rodada 4","Power metal sueco com refrão. Começar por Bite My Tongue","","capas/tungsten-ashes.jpg"],
+["Seventh Wonder","Mercy Falls","Ouvi",5,"Sim",2008,"Rodada 4","Prog/power concept (homem em coma). Começar por Welcome to Mercy Falls","","capas/seventh-wonder-mercy-falls.jpg"],
+["Evergrey","In Search of Truth","Ouvi",3.5,"Não quero",2001,"Rodada 4","Prog metal concept (abdução alienígena). Começar por The Masterplan","08/12/2026","capas/evergrey-in-search-of-truth.jpg"],
+["Urne","Setting Fire to the Sky","Ouvi",5,"Quero baixar",2026,"Rodada 5","Metal moderno com vocal limpo e gritado e refrão grande, influência de Metallica. Começar por The Spirit, Alive","","capas/urne-setting-fire-to-the-sky.jpg"],
+["Adriana Calcanhotto","Público","Ouvi",4.5,"Sim",null,"","","","capas/adriana-calcanhotto-p-blico.jpg"]
 ];
 const UPDATED="11/12/2026";
 const FILTROS=[["Todos",()=>true],["5★",d=>d[3]===5],["4,5★ ou mais",d=>d[3]>=4.5],["4★ ou mais",d=>d[3]>=4],["Com FLAC",d=>d[4]==="Sim"]];
