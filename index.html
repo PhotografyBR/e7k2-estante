@@ -41,6 +41,16 @@ h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
 .spine.nl{filter:saturate(.45) brightness(.9)}
 .spine::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:#ffffff40}
 .vazio{padding:40px 20px;text-align:center;color:#8f7a63}
+#vit{padding:4px 10px 0}
+#vit h2{margin:4px 6px 8px;font-size:10px;letter-spacing:1.5px;font-weight:600;color:#8f7a63;text-transform:uppercase}
+.covers{display:flex;gap:10px;overflow-x:auto;padding:0 6px 2px;scrollbar-width:none}
+.covers::-webkit-scrollbar{display:none}
+.cover{flex:none;position:relative;width:104px;height:104px;border:0;padding:8px;border-radius:3px;cursor:pointer;color:#f6ead5;text-align:left;
+ background:var(--bg) center/cover;box-shadow:0 6px 10px #0009,inset 0 0 0 1px #0003;transition:transform .15s;
+ display:flex;flex-direction:column;justify-content:space-between;font-size:10px;line-height:1.2;text-shadow:0 1px 2px #0008}
+.cover:active{transform:translateY(-4px)}
+.cover .t2{font-size:13px;font-weight:800}
+#vit .board{margin:0 0 22px}
 /* overlay */
 #ov{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:flex-start;
  padding:calc(env(safe-area-inset-top) + 28px) 18px 24px;overflow-y:auto;perspective:1100px;background:#000c;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -70,6 +80,7 @@ h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
  <input id="q" type="search" placeholder="Buscar banda ou álbum" autocomplete="off" autocapitalize="off">
  <div class="chips" id="chips"></div>
 </div>
+<div id="vit"></div>
 <div id="shelf"></div>
 <div id="ov"><button id="x" aria-label="Fechar">×</button><div id="cv"></div><div id="info"></div></div>
 
@@ -104,12 +115,24 @@ const stars=n=>"★".repeat(Math.floor(n))+(n%1?"½":"");
 const sorted=D.map((d,i)=>({d,i})).sort((a,b)=>a.d[0].localeCompare(b.d[0],"pt")||a.d[1].localeCompare(b.d[1],"pt"));
 
 function look(d){const h=hash(d[0]+d[1]);const hue=h%360,sat=35+(h>>3)%30,l=24+(h>>5)%12;
- return{hue,w:40+(h>>7)%16,h:150+(h>>11)%40,c:`hsl(${hue} ${sat}% ${l}%)`,c2:`linear-gradient(150deg,hsl(${hue} ${sat+10}% ${l+14}%),hsl(${(hue+40)%360} ${sat}% ${l-6}%))`}}
+ return{hue,w:46,h:170,c:`hsl(${hue} ${sat}% ${l}%)`,c2:`linear-gradient(150deg,hsl(${hue} ${sat+10}% ${l+14}%),hsl(${(hue+40)%360} ${sat}% ${l-6}%))`}}
 
 function render(){
  const list=sorted.filter(({d})=>FILTROS[fi][1](d)&&(!q||norm(d[0]+" "+d[1]).includes(norm(q))));
  $("#sub").textContent=`${list.length} de ${D.length} com nota · atualizado em ${UPDATED}`;
  shelf.innerHTML="";
+ const vit=$("#vit");vit.innerHTML="";
+ const top=fi===0&&!q?sorted.filter(({d})=>d[3]===5):[];
+ if(top.length){
+  const h=document.createElement("h2");h.textContent="Vitrine · 5★";
+  const cs=document.createElement("div");cs.className="covers";
+  for(const it of top){const d=it.d,l=look(d);
+   const c=document.createElement("button");c.className="cover";c.setAttribute("aria-label",d[0]+" — "+d[1]);
+   c.style.setProperty("--bg",d[9]?`url(${d[9]})`:l.c2);
+   if(!d[9]){const a=document.createElement("span");a.textContent=d[0];const t=document.createElement("span");t.className="t2";t.textContent=d[1];c.append(a,t)}
+   c.onclick=()=>open(it,c);cs.append(c)}
+  const bd=document.createElement("div");bd.className="board";
+  vit.append(h,cs,bd)}
  if(!list.length){shelf.innerHTML='<div class="vazio">Nenhum álbum aqui.</div>';return}
  const W=shelf.clientWidth-32;let rows=[[]],used=0;
  for(const it of list){const l=look(it.d);if(used+l.w+3>W&&rows[rows.length-1].length){rows.push([]);used=0}rows[rows.length-1].push(it);used+=l.w+3}
