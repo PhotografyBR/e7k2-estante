@@ -51,6 +51,14 @@ h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
 .cover:active{transform:translateY(-4px)}
 .cover .t2{font-size:13px;font-weight:800}
 #vit .board{margin:0 0 22px}
+.abas{display:flex;gap:6px;padding:10px 12px 0}
+.abas button{flex:1;min-height:44px;border-radius:12px;border:1px solid #3d2c20;background:#2a1d15;color:#cdb99f;font-size:15px;font-weight:600}
+.abas .on{background:#5e3a1f;color:#ffd978;border-color:#8a5a33}
+.lst h2{margin:18px 6px 4px;font-size:15px;color:#ffd978}
+.it{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;padding:7px 6px;border:0;border-top:1px solid #3d2c20;background:none;color:#f1e6d3;text-align:left;font-size:16px;line-height:1.25}
+.it i{flex:none;width:44px;height:44px;border-radius:3px;background:var(--bg) center/cover}
+.it small{display:block;font-size:13px;color:#a8947c;margin-top:2px}
+.cop{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:#d9a441;color:#2a1a08;font-size:16px;font-weight:700}
 /* overlay */
 #ov{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:flex-start;
  padding:calc(env(safe-area-inset-top) + 28px) 18px 24px;overflow-y:auto;perspective:1100px;background:#000c;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -76,6 +84,7 @@ h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
 </head>
 <body>
 <header><h1>Minha estante</h1><div class="sub" id="sub"></div></header>
+<div class="abas" id="abas"><button class="on">Estante</button><button>Para ouvir</button></div>
 <div class="bar">
  <input id="q" type="search" placeholder="Buscar banda ou álbum" autocomplete="off" autocapitalize="off">
  <div class="chips" id="chips"></div>
@@ -89,8 +98,11 @@ h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
 const D=[
 ["Spirit Adrift","Infinite Illumination","Ouvi",4,"Sim",2026,"Rodada 1","Curti. Último disco da banda","08/12/2026","capas/spirit-adrift-infinite-illumination.jpg"],
 ["Karnivool","In Verses","Ouvi",4.5,"Sim",2026,"Rodada 1","Curti","","capas/karnivool-in-verses.jpg"],
+["Corrosion of Conformity","Good God / Baad Man","Ouvi",4,"Não quero",2026,"Rodada 1","","","capas/corrosion-of-conformity-good-god-baad-man.jpg"],
+["Gojira","From Mars to Sirius","Ouvi",4.5,"Sim",2005,"Gemini","","24/12/2026","capas/gojira-from-mars-to-sirius.jpg"],
+["Isis","Panopticon","Ouvi",5,"Não achei",2004,"Gemini","Post-metal, pouca melodia na voz","24/12/2026","capas/isis-panopticon.jpg"],
 ["Trivium","Crown in the Grave","Ouvi",5,"Sim",2026,"Rodada 3","Curti. Começar por Crown in the Grave","","capas/trivium-crown-in-the-grave.jpg"],
-["Edu Falaschi","MI'RAJ","Ouvi",4,"Não quero",2026,"Rodada 3","Rock brasileiro. Fecha a trilogia do Vera Cruz. Começar por Unchained",""],
+["Edu Falaschi","MI'RAJ","Ouvi",4,"Não quero",2026,"Rodada 3","Rock brasileiro. Fecha a trilogia do Vera Cruz. Começar por Unchained","","capas/edu-falaschi-mi-raj.jpg"],
 ["Skindred","You Got This","Ouvi",3.5,"Não quero",2026,"Rodada 3","Aposta (ragga metal, mais leve). Começar por You Got This","","capas/skindred-you-got-this.jpg"],
 ["Fates Warning","Parallels","Ouvi",3.5,"Não quero",1991,"Rodada 3","Começar por Point of View. Tem James LaBrie (Dream Theater) no backing de Life in Still Water","","capas/fates-warning-parallels.jpg"],
 ["Soen","Lotus","Ouvi",4,"Não quero",2019,"Rodada 3","Começar por Martyrs","","capas/soen-lotus.jpg"],
@@ -102,32 +114,184 @@ const D=[
 ["Seventh Wonder","Mercy Falls","Ouvi",5,"Sim",2008,"Rodada 4","Prog/power concept (homem em coma). Começar por Welcome to Mercy Falls","","capas/seventh-wonder-mercy-falls.jpg"],
 ["Evergrey","In Search of Truth","Ouvi",3.5,"Não quero",2001,"Rodada 4","Prog metal concept (abdução alienígena). Começar por The Masterplan","08/12/2026","capas/evergrey-in-search-of-truth.jpg"],
 ["Urne","Setting Fire to the Sky","Ouvi",5,"Sim",2026,"Rodada 5","Metal moderno com vocal limpo e gritado e refrão grande, influência de Metallica. Começar por The Spirit, Alive","","capas/urne-setting-fire-to-the-sky.jpg"],
+["Tony Iommi","From the Dark","Ouvi",4,"Sim",2026,"Rodada 5","Heavy metal na linha do Dio com Jørn Lande no vocal e solo do Brian May em Death Wake. Começar por Stormwatcher","","capas/tony-iommi-from-the-dark.jpg"],
+["Papangu","Celestial","Ouvi",2,"Não quero",2026,"Rodada 5","Aposta. Rock brasileiro: prog 70s com metal extremo e ritmos nordestinos. Começar por Colosso","","capas/papangu-celestial.jpg"],
+["Unleash the Archers","Phantoma","Ouvi",4,"Não quero",2024,"Rodada 5","Power metal com vocal limpo e refrão. Álbum conceitual sobre uma IA. Começar por Human Era","","capas/unleash-the-archers-phantoma.jpg"],
+["Seventh Wonder","The Great Escape","Ouvi",4,"Sim",2010,"Rodada 5","Mesma banda do Mercy Falls. Começar por Alley Cat. Faixa-título de 30 min baseada em poema de ficção científica","","capas/seventh-wonder-great-escape.jpg"],
+["Warning","Rituals of Shame","Ouvi",2.5,"Não quero",2026,"Rodada 6","Doom melódico e emocional, só 5 faixas e 45 min, voz limpa e dolorida. Começar por Rituals of Shame","","capas/warning-rituals-of-shame.jpg"],
+["Mallavora","What If Better Never Comes?","Ouvi",4.5,"",2026,"Rodada 6","Metal alternativo britânico, voz feminina forte, refrão grande, mistura limpo e gutural. Começar por What If Better Never Comes?","24/12/2026","capas/mallavora-what-if-better-never-comes.jpg"],
+["Hällas","Panorama","Ouvi",2,"Não quero",2026,"Rodada 6","Aposta. Rock progressivo anos 70 com voz limpa, 5 faixas e uma de 21 min. Começar por The Emissary","","capas/hallas-panorama.jpg"],
+["Circus Maximus","Isolate","Ouvi",4,"Não quero",2007,"Rodada 6","Metal progressivo norueguês com voz limpa e refrão forte. Começar por Abyss","","capas/circus-maximus-isolate.jpg"],
+["Threshold","Subsurface","Ouvi",5,"",2004,"Rodada 6","Metal progressivo inglês melódico com refrão grande. Começar por Mission Profile","24/12/2026","capas/threshold-subsurface.jpg"],
 ["Adriana Calcanhotto","Público","Ouvi",4.5,"Sim",2000,"Pasta de FLACs","Ao vivo, só voz e violão","","capas/adriana-calcanhotto-p-blico.jpg"],
-["Corrosion of Conformity","Good God / Baad Man","Ouvi",4,"Não quero",2026,"Rodada 1","",""],
-["Tony Iommi","From the Dark","Ouvi",4,"Sim",2026,"Rodada 5","Heavy metal na linha do Dio com Jørn Lande no vocal e solo do Brian May em Death Wake. Começar por Stormwatcher",""],
-["Papangu","Celestial","Ouvi",2,"Não quero",2026,"Rodada 5","Aposta. Rock brasileiro: prog 70s com metal extremo e ritmos nordestinos. Começar por Colosso",""],
-["Unleash the Archers","Phantoma","Ouvi",4,"Não quero",2024,"Rodada 5","Power metal com vocal limpo e refrão. Álbum conceitual sobre uma IA. Começar por Human Era",""],
-["Seventh Wonder","The Great Escape","Ouvi",4,"Sim",2010,"Rodada 5","Mesma banda do Mercy Falls. Começar por Alley Cat. Faixa-título de 30 min baseada em poema de ficção científica",""],
-["Warning","Rituals of Shame","Ouvi",2.5,"Não quero",2026,"Rodada 6","Doom melódico e emocional, só 5 faixas e 45 min, voz limpa e dolorida. Começar por Rituals of Shame",""],
-["Hällas","Panorama","Ouvi",2,"Não quero",2026,"Rodada 6","Aposta. Rock progressivo anos 70 com voz limpa, 5 faixas e uma de 21 min. Começar por The Emissary",""],
-["Circus Maximus","Isolate","Ouvi",4,"Não quero",2007,"Rodada 6","Metal progressivo norueguês com voz limpa e refrão forte. Começar por Abyss",""],
-["Alanis Morissette","Jagged Little Pill","Ouvi",5,"Sim",1995,"Pasta de FLACs","",""]
+["Alanis Morissette","Jagged Little Pill","Ouvi",5,"Sim",1995,"Pasta de FLACs","","","capas/alanis-morissette-jagged-little-pill.jpg"],
+["BANDA BLACK RIO","Maria Fumaça","Ouvi",5,"","","Sua indicação","","24/12/2026","capas/banda-black-rio-maria-fumaca.jpg"]
 ];
-const UPDATED="24/12/2026";
-const CONFERIDO="24/12/2026";
+const P=[
+["Caligula's Horse","Rise Radiant","Não ouvi",null,"",2020,"Rodada 7","Prog metal australiano, pesado, com voz limpa e melodia na frente. Você deu 4,5 para In Verses, do Karnivool, e 5 para Subsurface. A crítica elogiou a produção e os solos. Começar por The Tempest","","capas/caligula-s-horse-rise-radiant.jpg"],
+["Dream Theater","Images And Words","Não ouvi",null,"Sim",1992,"Rodada 7","Você já tem o FLAC. Clássico que firmou o metal progressivo, com voz limpa e faixas longas. Você deu 5 para Mercy Falls, do Seventh Wonder, e para Subsurface, do Threshold. Começar por Pull Me Under","","capas/dream-theater-images-and-words.jpg"],
+["Killswitch Engage","The End of Heartache","Não ouvi",null,"Sim",2004,"Rodada 7","Você já tem o FLAC. Metalcore que alterna grito e refrão cantado. Você deu 5 para Urne e para Crown in the Grave, do Trivium. A crítica destacou os riffs melódicos e a voz do Howard Jones. Começar por Rose of Sharyn","","capas/killswitch-engage-end-of-heartache.jpg"],
+["Pelican","The Fire in Our Throats Will Beckon the Thaw","Não ouvi",null,"",2005,"Rodada 7","Pós-metal todo instrumental, mais claro e melódico que o normal do estilo. Testa se o seu 5 para Panopticon, do Isis, foi pelo som ou pela voz. A crítica elogiou a composição. Começar por Last Day of Winter","","capas/pelican-fire-in-our-throats-will-beckon-the-thaw.jpg"],
+["Pitty","Admirável Chip Novo","Não ouvi",null,"",2003,"Rodada 7","Rock brasileiro pesado, voz feminina e refrão em português. Você deu 5 para Jagged Little Pill, da Alanis, e 4,5 para Público, da Adriana Calcanhotto. Começar por Máscara","","capas/pitty-admiravel-chip-novo.jpg"],
+["AC/DC","Back In Black","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Alice in Chains","MTV Unplugged","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Ana Carolina","Ana & Jorge","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Ana Carolina","Dois Quarto","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Angra","Temple of Shadows","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["B.B. King","Live At The Regal","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Baroness","Purple","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Bob Dylan","Highway 61 Revisited","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Boston","Boston","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Bruce Springsteen","Born To Run","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Caetano Veloso","Tropicália ou Panis et Circencis","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Cássia Eller","Acústico (ao vivo)","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Cat Stevens","Tea For The Tillerman","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Cheap Trick","Cheap Trick At Budokan","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Chico Buarque","Construção","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["CPM 22","Chegou A Hora De Recomeçar","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Creed","Weathered","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Daft Punk","Random Access Memories","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["David Bowie","The Rise and Fall of Ziggy Stardust","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["David Gilmour","Luck and Strange","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Deep Purple","Machine Head","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Deep Purple","Made in Japan","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Dire Straits","Brothers In Arms","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Dire Straits","Money For Nothing","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Donald Fagen","The Nightfly","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Dream Theater","Parasomnia","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Eagles","Hotel California","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Edu Falaschi","Vera Cruz","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Elis Regina","Elis & Tom","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Elza Soares","A Mulher Do Fim Do Mundo","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Engenheiros Do Hawaii","O Papa É Pop","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Erasmo Carlos","Carlos, ERASMO","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Eric Clapton","Unplugged","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Evanescence","Fallen","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Fleet Foxes","Crack-Up","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Fleetwood Mac","Rumours","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Foo Fighters","The Colour and the Shape","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Genesis","A Trick of the Tail","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Gilberto Gil","Expresso 2222","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Gilberto Gil","Ogum Xango","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Helloween","Keeper of the Seven Keys Part I","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Iron Maiden","Live After Death","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Iron Maiden","Powerslave","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Jacob Collier","Djesse Vol 3","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["John Mayer","Continuum","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["John Mayer","Try!","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["John Mayer","Where The Light Is","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Jorge Ben Jor","A Tábua De Esmeralda","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Judas Priest","Painkiller","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Krill","Secret Language","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Led Zeppelin","Led Zeppelin IV","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Legião Urbana","As Quatro Estações - Ao Vivo","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Limp Bizkit","Significant Other","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Linkin Park","Hybrid Theory","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Luan Santana","1977","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Maria Gadú","Maria Gadú","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Marisa Monte","Universo Ao Meu Redor","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Maroon 5","Songs About Jane","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Marvin Gaye","What's Going On","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Mastodon","Crack the Skye","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Meat Loaf","Bat Out Of Hell","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Megadeth","Rust in Peace","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Metallica","Ride The Lightning","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Milton Nascimento","Clube Da Esquina","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Neil Young","Harvest","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Nick Drake","Pink Moon","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Nirvana","MTV Unplugged In New York","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Nirvana","Nevermind","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Novos Baianos","Acabou Chorare","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["NX Zero","Tour Cedo ou Tarde (Ao Vivo)","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["P.O.D.","Satellite","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Papa Roach","Infest","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Paramore","This Is Why","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Patricia Barber","Modern Cool","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Peter Frampton","Frampton Comes Alive","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Peter Gabriel","So","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Pink Floyd","Pompeii - MCMLXXII","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Pink Floyd","The Dark Side of the Moon","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Pink Floyd","Wish You Were Here","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Porcupine Tree","Deadwing","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Porcupine Tree","In Absentia","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Porcupine Tree","The Incident","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Queen","A Night At The Opera","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Queen","News Of The World","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Racionais MCs","Sobrevivendo no Inferno","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Radiohead","In Rainbows From the Basement","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Radiohead","OK Computer","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Rainbow","Rising","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Rebecca Pidgeon","The Raven","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Rolling Stones","Exile on Main St","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Rolling Stones","Get Yer Ya-Ya's Out!","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Rolling Stones","Sticky Fingers","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Sabaton","The Art of War","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Slipknot","5: The Gray Chapter","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Slipknot","All Hope Is Gone","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Slipknot","Iowa","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Slipknot","Slipknot","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Slipknot","The End, So Far","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Slipknot","Vol. 3: (The Subliminal Verses)","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Slipknot","We Are Not Your Kind","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Snarky Puppy","We Like It Here","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Snow Patrol","Eyes Open","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Steely Dan","Aja","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Supertramp","Crime of the Century","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Symphony X","The Odyssey","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["System of a Down","Toxicity","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Talking Heads","Stop Making Sense","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Tears for Fears","Songs From the Big Chair","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Allman Brothers Band","At Fillmore East","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Beatles","Abbey Road","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Beatles","Revolver","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Beatles","Rubber Soul","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Beatles","Sgt. Pepper's Lonely Hearts Club Band","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Cars","The Cars","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Cure","Songs of a Lost World","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Strokes","The New Abnormal","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Who","Live At Leeds","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Who","Tommy","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["The Who","Who's Next","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Titãs","Acústico MTV","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Tool","Ænima","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Tool","Fear Inoculum","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Toto","Toto IV","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Trentemøller","The Last Resort","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Tribalistas","Tribalistas","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["U2","Achtung Baby","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["U2","Carnaval de Luz","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Whitesnake","Whitesnake","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Yosi Horikawa","Vapor","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
+["Zélia Duncan","Eu Me Transformo em Outras","Não ouvi",null,"Sim","","Pasta de FLACs","","",""]
+];
+const UPDATED="25/12/2026";
+const CONFERIDO="25/12/2026";
 const FILTROS=[["Todos",()=>true],["5★",d=>d[3]===5],["4,5★ ou mais",d=>d[3]>=4.5],["4★ ou mais",d=>d[3]>=4],["Com FLAC",d=>d[4]==="Sim"]];
-let fi=0,q="";
+let fi=0,q="",aba=0;
 const $=s=>document.querySelector(s), shelf=$("#shelf"), ov=$("#ov"), cv=$("#cv"), info=$("#info");
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 const virg=n=>String(n).replace(".",",");
 const stars=n=>"★".repeat(Math.floor(n))+(n%1?"½":"");
+const itens=P.map((d,i)=>({d,i:"p"+i}));
 const sorted=D.map((d,i)=>({d,i})).sort((a,b)=>a.d[0].localeCompare(b.d[0],"pt")||a.d[1].localeCompare(b.d[1],"pt"));
 
 function look(d){const h=hash(d[0]+d[1]);const hue=h%360,sat=35+(h>>3)%30,l=24+(h>>5)%12;
  return{hue,w:46,h:170,c:`hsl(${hue} ${sat}% ${l}%)`,c2:`linear-gradient(150deg,hsl(${hue} ${sat+10}% ${l+14}%),hsl(${(hue+40)%360} ${sat}% ${l-6}%))`}}
 
+function ouvir(){
+ const v=itens.filter(({d})=>!q||norm(d[0]+" "+d[1]).includes(norm(q)));
+ $("#sub").textContent=`${v.length} para ouvir · conferido em ${CONFERIDO}`;$("#vit").innerHTML="";shelf.innerHTML="";
+ if(!v.length){shelf.innerHTML='<div class="vazio">Nenhum álbum aqui.</div>';return}
+ const flac=d=>d[6]==="Pasta de FLACs";
+ for(const [t,g] of [["Indicações",v.filter(x=>!flac(x.d))],["FLACs na fila",v.filter(x=>flac(x.d))]]){if(!g.length)continue;
+  const s=document.createElement("div");s.className="lst";const h=document.createElement("h2");h.textContent=t+" ("+g.length+")";s.append(h);
+  for(const it of g){const d=it.d,b=document.createElement("button");b.className="it";const c=document.createElement("i");c.style.setProperty("--bg",d[9]?`url(${d[9]})`:look(d).c2);
+   const x=document.createElement("span");x.textContent=d[1];const y=document.createElement("small");y.textContent=d[0];x.append(y);b.append(c,x);b.onclick=()=>open(it,c);s.append(b)}
+  shelf.append(s)}
+}
 function render(){
+ $("#chips").style.display=aba?"none":"";if(aba)return ouvir();
  const list=sorted.filter(({d})=>FILTROS[fi][1](d)&&(!q||norm(d[0]+" "+d[1]).includes(norm(q))));
  $("#sub").textContent=`${list.length} de ${D.length} com nota · atualizado em ${UPDATED}${CONFERIDO?` · conferido em ${CONFERIDO}`:""}`;
  shelf.innerHTML="";
@@ -160,6 +324,7 @@ function render(){
   const a=r[0].d[0][0].toUpperCase(),z=r[r.length-1].d[0][0].toUpperCase();tag.textContent=a===z?a:a+" – "+z;
   row.append(books,board,tag);shelf.append(row)}
 }
+[...$("#abas").children].forEach((b,i)=>b.onclick=()=>{aba=i;[...$("#abas").children].forEach((x,j)=>x.classList.toggle("on",i===j));scrollTo(0,0);render()});
 FILTROS.forEach((f,i)=>{const c=document.createElement("button");c.className="chip"+(i?"":" on");c.textContent=f[0];
  c.onclick=()=>{fi=i;document.querySelectorAll(".chip").forEach((x,j)=>x.classList.toggle("on",j===i));render()};$("#chips").append(c)});
 $("#q").oninput=e=>{q=e.target.value.trim();render()};
@@ -187,6 +352,10 @@ function open(it,el){
  const p=document.createElement("p");p.textContent=d[7];
  info.append(st,pills,p);
  if(d[8]){const dt=document.createElement("div");dt.className="dt";dt.textContent="Ouvi em "+d[8];info.append(dt)}
+ const cp=document.createElement("button");cp.className="cop";cp.textContent="Copiar para buscar no Qobuz";
+ cp.onclick=async()=>{const t=d[0]+" "+d[1];let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const x=document.createElement("textarea");x.value=t;x.style.cssText="position:fixed;opacity:0";ov.append(x);x.select();try{ok=document.execCommand("copy")}catch{}x.remove()}
+  cp.textContent=ok?"Copiado. Cole na busca do Qobuz":"Não consegui copiar"};
+ info.append(cp);
  ov.classList.add("on");ov.scrollTop=0;
  const r=el.getBoundingClientRect(),f=cv.getBoundingClientRect();
  el.style.visibility="hidden";
