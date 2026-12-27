@@ -1,7 +1,8 @@
-// Uso: node atualiza.js base.json discos.json
+// Uso: node atualiza.js base.json discos.json [estado.json]
+// Sem o estado.json (coleção "estado" do app), o hall da fama fica como está.
 // Lê os dados do app "Ouvindo agora" e refaz as listas D e P do index.html e a lista do sw.js.
 const fs=require("fs"),vm=require("vm");
-const [,,fb,fd]=process.argv;
+const [,,fb,fd,fe]=process.argv;
 const base=JSON.parse(fs.readFileSync(fb,"utf8")),docs=[];
 {const t=fs.readFileSync(fd,"utf8").trim(),poe=x=>{if(Array.isArray(x))x.forEach(poe);else if(x&&x.data&&x.id)docs.push(x);else if(x&&(x.documents||x.docs))poe(x.documents||x.docs)};
  try{poe(JSON.parse(t))}catch{for(const l of t.split("\n")){const s=l.trim();if(s[0]==="{")try{poe(JSON.parse(s))}catch{}}}}
@@ -28,8 +29,12 @@ const fim=(v,avisa)=>v.map(d=>{const l=linha(d),n=falta.length;l[9]=capa(d);if(!
 const D=fim(nota,true),P=fim(ouvir,false);
 const js=v=>"[\n"+v.map(x=>JSON.stringify(x).replace(/</g,"\\u003c")).join(",\n")+"\n];";
 const troca=(n,v)=>{const s=h.indexOf(`const ${n}=[`),e=h.indexOf("\n];",s);if(s<0||e<0)throw new Error("não achei a lista "+n);h=h.slice(0,s)+`const ${n}=`+js(v)+h.slice(e+3)};
-const mudou=JSON.stringify([velho,velhoP])!==JSON.stringify([D,P]);
-troca("D",D);troca("P",P);
+const velhoF=lista("F");let F=velhoF;
+if(fe){const est=[];for(const l of fs.readFileSync(fe,"utf8").split("\n")){const s=l.trim();if(s[0]==="{")try{const x=JSON.parse(s);if(x.id&&x.data)est.push(x)}catch{}}
+ if(!est.length)throw new Error("estado.json vazio ou em formato desconhecido");
+ F=est.filter(x=>x.id.startsWith("fama-")).map(x=>({d:m.get(x.id.slice(5)),x:x.data})).filter(({d})=>d&&+d.nota===5).map(({d,x})=>[String(d.art),String(d.alb),String(x.motivo||""),x.em?x.em.slice(0,10).split("-").reverse().join("/"):""]);}
+const mudou=JSON.stringify([velho,velhoP,velhoF])!==JSON.stringify([D,P,F]);
+troca("D",D);troca("P",P);troca("F",F);
 const hoje=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date);
 if(mudou)h=h.replace(/const UPDATED="[^"]*"/,`const UPDATED="${hoje}"`);
 h=h.replace(/const CONFERIDO="[^"]*"/,`const CONFERIDO="${hoje}"`);
@@ -44,4 +49,5 @@ console.log("COM NOTA:",D.length,"| PARA OUVIR:",P.length,"| MUDOU:",mudou?"sim"
 console.log("ENTRARAM:",[...B].filter(([x])=>!A.has(x)).map(([,d])=>nome(d)+" ("+d[3]+")").join("; ")||"nenhum");
 console.log("SAÍRAM:",[...A].filter(([x])=>!B.has(x)).map(([,d])=>nome(d)).join("; ")||"nenhum");
 console.log("NOTA ALTERADA:",[...B].filter(([x,d])=>A.has(x)&&A.get(x)[3]!==d[3]).map(([x,d])=>nome(d)+" "+A.get(x)[3]+" -> "+d[3]).join("; ")||"nenhuma");
+console.log("HALL DA FAMA:",F.map(f=>f[0]+" - "+f[1]).join("; ")||"vazio");
 console.log("CAPAS QUE FALTAM:",falta.length?"\n"+falta.join("\n"):"nenhuma");

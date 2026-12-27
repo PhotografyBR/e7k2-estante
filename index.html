@@ -58,6 +58,9 @@ h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
 .it{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;padding:7px 6px;border:0;border-top:1px solid #3d2c20;background:none;color:#f1e6d3;text-align:left;font-size:16px;line-height:1.25}
 .it i{flex:none;width:44px;height:44px;border-radius:3px;background:var(--bg) center/cover}
 .it small{display:block;font-size:13px;color:#a8947c;margin-top:2px}
+.it.fm{align-items:flex-start;padding:14px 6px}
+.it.fm i{width:88px;height:88px}
+.it em{display:block;font-style:normal;font-size:14px;color:#e2d3bb;line-height:1.4;margin-top:8px}
 .cop{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:#d9a441;color:#2a1a08;font-size:16px;font-weight:700}
 /* overlay */
 #ov{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:flex-start;
@@ -84,7 +87,7 @@ h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
 </head>
 <body>
 <header><h1>Minha estante</h1><div class="sub" id="sub"></div></header>
-<div class="abas" id="abas"><button class="on">Estante</button><button>Para ouvir</button></div>
+<div class="abas" id="abas"><button class="on">Estante</button><button>Para ouvir</button><button>Hall da fama</button></div>
 <div class="bar">
  <input id="q" type="search" placeholder="Buscar banda ou álbum" autocomplete="off" autocapitalize="off">
  <div class="chips" id="chips"></div>
@@ -268,6 +271,10 @@ const P=[
 ["Yosi Horikawa","Vapor","Não ouvi",null,"Sim","","Pasta de FLACs","","",""],
 ["Zélia Duncan","Eu Me Transformo em Outras","Não ouvi",null,"Sim","","Pasta de FLACs","","",""]
 ];
+// hall da fama: [artista, álbum, motivo, data]
+const F=[
+["Pitty","Admirável Chip Novo","Nostálgico para mim, e a gravação dele até hoje é muito boa. Mesmo comparando álbuns lançados recentemente .","27/12/2026"]
+];
 const UPDATED="27/12/2026";
 const CONFERIDO="27/12/2026";
 const FILTROS=[["Todos",()=>true],["5★",d=>d[3]===5],["4,5★ ou mais",d=>d[3]>=4.5],["4★ ou mais",d=>d[3]>=4],["Com FLAC",d=>d[4]==="Sim"]];
@@ -294,8 +301,18 @@ function ouvir(){
    const x=document.createElement("span");x.textContent=d[1];const y=document.createElement("small");y.textContent=d[0];x.append(y);b.append(c,x);b.onclick=()=>open(it,c);s.append(b)}
   shelf.append(s)}
 }
+const motivo=d=>(F.find(f=>f[0]===d[0]&&f[1]===d[1])||[])[2]||"";
+function fama(){
+ const v=sorted.filter(({d})=>F.some(f=>f[0]===d[0]&&f[1]===d[1])&&(!q||norm(d[0]+" "+d[1]).includes(norm(q))));
+ $("#sub").textContent=`${v.length} no hall da fama · conferido em ${CONFERIDO}`;$("#vit").innerHTML="";shelf.innerHTML="";
+ if(!v.length){shelf.innerHTML='<div class="vazio">Nenhum álbum aqui.</div>';return}
+ const s=document.createElement("div");s.className="lst";
+ for(const it of v){const d=it.d,b=document.createElement("button");b.className="it fm";const c=document.createElement("i");c.style.setProperty("--bg",d[9]?`url(${d[9]})`:look(d).c2);
+  const x=document.createElement("span");x.textContent=d[1];const y=document.createElement("small");y.textContent=d[0];const m=document.createElement("em");m.textContent=motivo(d);x.append(y,m);b.append(c,x);b.onclick=()=>open(it,c);s.append(b)}
+ shelf.append(s)
+}
 function render(){
- $("#chips").style.display=aba?"none":"";if(aba)return ouvir();
+ $("#chips").style.display=aba?"none":"";if(aba===1)return ouvir();if(aba===2)return fama();
  const list=sorted.filter(({d})=>FILTROS[fi][1](d)&&(!q||norm(d[0]+" "+d[1]).includes(norm(q))));
  $("#sub").textContent=`${list.length} de ${D.length} com nota · atualizado em ${UPDATED}${CONFERIDO?` · conferido em ${CONFERIDO}`:""}`;
  shelf.innerHTML="";
@@ -355,6 +372,7 @@ function open(it,el){
  add(d[6]);
  const p=document.createElement("p");p.textContent=d[7];
  info.append(st,pills,p);
+ if(motivo(d)){const m=document.createElement("p");m.textContent="Hall da fama: "+motivo(d);info.append(m)}
  if(d[8]){const dt=document.createElement("div");dt.className="dt";dt.textContent="Ouvi em "+d[8];info.append(dt)}
  const cp=document.createElement("button");cp.className="cop";cp.textContent="Copiar para buscar no Qobuz";
  cp.onclick=async()=>{const t=d[0]+" "+d[1];let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const x=document.createElement("textarea");x.value=t;x.style.cssText="position:fixed;opacity:0";ov.append(x);x.select();try{ok=document.execCommand("copy")}catch{}x.remove()}
