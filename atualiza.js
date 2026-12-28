@@ -40,7 +40,7 @@ if(mudou)h=h.replace(/const UPDATED="[^"]*"/,`const UPDATED="${hoje}"`);
 h=h.replace(/const CONFERIDO="[^"]*"/,`const CONFERIDO="${hoje}"`);
 for(const s of h.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(s[1]);
 let w=fs.readFileSync("sw.js","utf8");
-const arq=["./","index.html","manifest.json","icon-180.png","icon-192.png","icon-512.png",...new Set([...D,...P].map(d=>d[9]).filter(Boolean))].sort((a,b)=>a.startsWith("capas")-b.startsWith("capas"));
+const arq=["./","index.html","3d.html","manifest.json","icon-180.png","icon-192.png","icon-512.png",...new Set([...D,...P].map(d=>d[9]).filter(Boolean))].sort((a,b)=>a.startsWith("capas")-b.startsWith("capas"));
 w=w.replace(/const V="estante-v(\d+)"/,(x,n)=>`const V="estante-v${+n+1}"`).replace(/const ARQ=\[.*?\];/s,()=>"const ARQ="+JSON.stringify(arq)+";");
 new vm.Script(w);
 fs.writeFileSync("index.html",h);fs.writeFileSync("sw.js",w);

@@ -17,6 +17,7 @@ html,body{margin:0;background:#1b130e;color:#f1e6d3;font-family:-apple-system,"H
 body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
  background:radial-gradient(120% 60% at 50% 0,#2d2018 0,#1b130e 70%) fixed}
 header{padding:16px 16px 6px}
+.v3d{float:right;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#d9a441;color:#2a1a08;font-size:15px;font-weight:700;text-decoration:none}
 h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
 .sub{font-size:12px;color:#a8947c;margin-top:2px}
 .bar{position:sticky;top:0;z-index:5;padding:8px 12px 10px;background:linear-gradient(#1b130e 70%,#1b130e00)}
@@ -86,7 +87,7 @@ h1{margin:0;font-size:22px;letter-spacing:.5px;font-weight:700}
 </style>
 </head>
 <body>
-<header><h1>Minha estante</h1><div class="sub" id="sub"></div></header>
+<header><a class="v3d" href="3d.html">Ver em 3D</a><h1>Minha estante</h1><div class="sub" id="sub"></div></header>
 <div class="abas" id="abas"><button class="on">Estante</button><button>Para ouvir</button><button>Hall da fama</button></div>
 <div class="bar">
  <input id="q" type="search" placeholder="Buscar banda ou álbum" autocomplete="off" autocapitalize="off">
