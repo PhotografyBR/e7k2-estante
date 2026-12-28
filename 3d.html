@@ -28,7 +28,7 @@ button:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
 .cd,.ce{background-color:var(--c)}
 .cd{left:100%;transform-origin:0 50%;transform:rotateY(90deg)}
 .ce{right:100%;transform-origin:100% 50%;transform:rotateY(-90deg)}
-.cd::after,.ce::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005,#0000 30%,#fff1 60%,#0002)}
+.cd::after,.ce::after{opacity:var(--s,1);content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005,#0000 30%,#fff1 60%,#0002)}
 .ce::after{transform:scaleX(-1)}
 .semcapa{display:flex;flex-direction:column;justify-content:space-between;padding:10%;color:var(--t);font-weight:700}
 #nome{position:fixed;z-index:3;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 22px);text-align:center;pointer-events:none;transition:opacity .25s}
@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
 #ficha{position:fixed;inset:0;z-index:10;display:none;overflow:hidden}
 #ficha.on{display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 64px) 0 0}
 #disco{position:relative;flex:none;width:var(--w);height:var(--w);margin-right:calc(var(--w)*.34);perspective:1200px}
-#capa{position:absolute;inset:0;background:var(--c) center/cover;border-radius:2px;box-shadow:0 18px 34px #0007;transform-origin:0 50%;transform:rotateY(-86deg);transition:transform .55s cubic-bezier(.2,.8,.25,1);color:var(--t)}
+#capa{position:absolute;inset:0;background:var(--c) center/cover;border-radius:2px;box-shadow:0 18px 34px #0007;transform:scale(.94);transition:transform .4s cubic-bezier(.2,.8,.25,1);color:var(--t)}
 #vinil{position:absolute;top:2%;left:2%;width:96%;height:96%;border-radius:50%;box-shadow:0 10px 24px #0008;transition:transform .7s .3s cubic-bezier(.2,.8,.25,1);opacity:0}
 #gira{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,#fff0 0 8%,#fff3 13%,#fff0 19% 58%,#fff3 63%,#fff0 69%),repeating-radial-gradient(#0d0d0f 0 1.5px,#1d1d21 1.5px 3px)}
 #rot{position:absolute;inset:0;animation:g 4s linear infinite}
@@ -105,15 +105,21 @@ function mede(){
   for(const d of todos){d.e.style.width=T+"px";d.e.style.height=H+"px";d.e.style.marginLeft=-T/2+"px";d.e.style.marginTop=-H*.52+"px";d.cd.style.width=d.ce.style.width=d.cd.style.height=d.ce.style.height=H+"px";d.txt.style.fontSize=Math.round(T*.62)+"px"}
   R.style.setProperty("--w",Math.round(deitado&&h<600?h*.62:Math.min(W*.6,h*.36))+"px");pinta();
 }
-const passo=()=>(T+1)*(1-Z)+H*.25*Z;
+const passo=()=>(T+1)*(1-Z)+H*.5*Z;
+/* leque: o disco da frente (o=0) fica com a capa inteira virada para você; os vizinhos ficam de lado, com a lombada à mostra */
+const liso=t=>t*t*(3-2*t);
+function lugar(o){
+  const v=Math.max(T*1.7,Math.min(H*.26,(W/2-H/2)/2.1)),n=Math.abs(o),k=liso(Math.min(1,n)),fora=H/2+T*.8+v*(n-1);
+  return o<0?{x:-H/2+(-fora+H/2)*k,a:-86+40*k,z:-H*.3*k-Math.max(0,n-1)*H*.05}:{x:-H/2+(fora+H/2)*k,a:-86+132*k,z:-H*.16*k-Math.max(0,n-1)*H*.05};
+}
 function pinta(){
-  const s=passo(),meio=Math.round(pos);
+  const meio=Math.round(pos);
   lista.forEach((d,i)=>{
-    const o=i-pos,x=o*s;
+    const o=i-pos,f=lugar(o),p=o*(T+1),x=p+(f.x-p)*Z;
     if(Math.abs(x)>W/2+H){d.e.style.display="none";return}
-    const a=Z*46*Math.tanh(o*.55),z=-Math.abs(x)*(.12+.1*Z);
+    const a=Z*f.a,z=-Math.abs(p)*.12*(1-Z)+f.z*Z;
     d.e.style.display="";d.e.style.transform=`translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${a.toFixed(2)}deg)`;
-    d.cd.style.display=Z>.02&&o<.3?"":"none";d.ce.style.display=Z>.02&&o>-.3?"":"none";
+    d.cd.style.display=a<-.5?"":"none";d.ce.style.display=a>.5?"":"none";d.e.style.setProperty("--s",Math.min(1,Math.abs(o)).toFixed(2));
   });
   const v=lista[lim(meio,0,lista.length-1)],k=v&&Z>.5?meio:-1;
   if(k!==ultimo){ultimo=k;$("#nome").replaceChildren(...(k<0?[el("span",{textContent:lista.length?"Abra com dois dedos ou toque num disco":"O hall da fama ainda está vazio"})]:[el("strong",{textContent:v.alb}),el("span",{textContent:v.art+"  "}),el("span",{className:"nota",textContent:estrelas(v.nota)})]))}
