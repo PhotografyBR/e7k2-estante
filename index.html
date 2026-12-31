@@ -128,10 +128,11 @@ const D=[
 ["Circus Maximus","Isolate","Ouvi",4,"Não quero",2007,"Rodada 6","Metal progressivo norueguês com voz limpa e refrão forte. Começar por Abyss","","capas/circus-maximus-isolate.jpg"],
 ["Threshold","Subsurface","Ouvi",5,"Quero baixar",2004,"Rodada 6","Metal progressivo inglês melódico com refrão grande. Começar por Mission Profile","24/12/2026","capas/threshold-subsurface.jpg"],
 ["Adriana Calcanhotto","Público","Ouvi",4.5,"Sim",2000,"Pasta de FLACs","Ao vivo, só voz e violão","","capas/adriana-calcanhotto-p-blico.jpg"],
-["Alanis Morissette","Jagged Little Pill","Ouvi",5,"Sim",1995,"Pasta de FLACs","","","capas/alanis-morissette-jagged-little-pill.jpg"],
+["Alanis Morissette","Jagged Little Pill Acoustic","Ouvi",5,"Sim",2005,"Pasta de FLACs","","",""],
 ["Boston","Boston","Ouvi",3.5,"Sim",1976,"Rodada 8","Você já tem o FLAC. Rock clássico de refrão grande e muita camada de guitarra. Fora do metal, mas com a melodia e a guitarra que pesam nas suas notas altas. A Classic Rock tratou o disco como marco de gravação e composição. Começar por More Than a Feeling","27/12/2026","capas/boston-boston.jpg"],
 ["Dream Theater","Images And Words","Ouvi",5,"Sim",1992,"Rodada 7","Você já tem o FLAC. Clássico que firmou o metal progressivo, com voz limpa e faixas longas. Você deu 5 para Mercy Falls, do Seventh Wonder, e para Subsurface, do Threshold. Começar por Pull Me Under","25/12/2026","capas/dream-theater-images-and-words.jpg"],
 ["Killswitch Engage","The End of Heartache","Ouvi",5,"Sim",2004,"Rodada 7","Você já tem o FLAC. Metalcore que alterna grito e refrão cantado. Você deu 5 para Urne e para Crown in the Grave, do Trivium. A crítica destacou os riffs melódicos e a voz do Howard Jones. Começar por Rose of Sharyn","27/12/2026","capas/killswitch-engage-end-of-heartache.jpg"],
+["Porcupine Tree","In Absentia","Ouvi",4.5,"Sim",2002,"Rodada 9","Você já tem o FLAC. Rock progressivo pesado, com voz limpa e melodia, e o primeiro disco com o baterista Gavin Harrison. Você deu 4,5 para In Verses, do Karnivool, e 5 para Rise Radiant. A PopMatters destacou a bateria de The Sound of Muzak. Começar por The Sound of Muzak","28/12/2026","capas/porcupine-tree-in-absentia.jpg"],
 ["Snarky Puppy","We Like It Here","Ouvi",5,"Sim",2014,"Rodada 9","Você já tem o FLAC. Jazz fusion instrumental, gravado ao vivo em estúdio, com muito metal de sopro e groove. Você deu 5 para Maria Fumaça, da Banda Black Rio, e 3 para o Pelican. Testa se instrumental funciona quando tem groove. A Jazzwise deu 4 estrelas. Começar por Lingus","28/12/2026","capas/snarky-puppy-we-like-it-here.jpg"],
 ["Steely Dan","Aja","Ouvi",5,"Sim",1977,"Rodada 8","Você já tem o FLAC. Rock com jazz, sem peso, famoso pela gravação e pela bateria. Testa se bateria bem gravada te pega mesmo fora do metal. O solo de bateria do Steve Gadd na faixa-título virou referência. Começar por Aja","27/12/2026","capas/steely-dan-aja.jpg"],
 ["Banda Black Rio","Maria Fumaça","Ouvi",5,"Quero baixar","","Sua indicação","","24/12/2026","capas/banda-black-rio-maria-fumaca.jpg"],
@@ -149,11 +150,10 @@ const D=[
 ];
 const P=[
 ["Donald Fagen","The Nightfly","Não ouvi",null,"Sim",1982,"Rodada 9","Você já tem o FLAC. Disco solo da voz do Steely Dan: pop com jazz, sem peso, famoso pela gravação. Você deu 5 para Aja. Três faixas têm bateria montada em máquina, e isso testa se o que te pega é o som ou o baterista. Começar por New Frontier","","capas/donald-fagen-nightfly.jpg"],
-["Porcupine Tree","In Absentia","Não ouvi",null,"Sim",2002,"Rodada 9","Você já tem o FLAC. Rock progressivo pesado, com voz limpa e melodia, e o primeiro disco com o baterista Gavin Harrison. Você deu 4,5 para In Verses, do Karnivool, e 5 para Rise Radiant. A PopMatters destacou a bateria de The Sound of Muzak. Começar por The Sound of Muzak","","capas/porcupine-tree-in-absentia.jpg"],
 ["AC/DC","Back In Black","Não ouvi",null,"Sim",1980,"Pasta de FLACs","","",""],
 ["Alice in Chains","MTV Unplugged","Não ouvi",null,"Sim",1996,"Pasta de FLACs","","",""],
 ["Ana Carolina","Ana & Jorge","Não ouvi",null,"Sim",2005,"Pasta de FLACs","","",""],
-["Ana Carolina","Dois Quarto","Não ouvi",null,"Sim",2006,"Pasta de FLACs","","",""],
+["Ana Carolina","Dois Quartos","Não ouvi",null,"Sim",2006,"Pasta de FLACs","","",""],
 ["Angra","Temple of Shadows","Não ouvi",null,"Sim",2004,"Pasta de FLACs","","",""],
 ["B.B. King","Live At The Regal","Não ouvi",null,"Sim",1965,"Pasta de FLACs","","",""],
 ["Baroness","Purple","Não ouvi",null,"Sim",2015,"Pasta de FLACs","","",""],
@@ -283,8 +283,8 @@ const F=[
 ["Caligula's Horse","Rise Radiant","","27/12/2026"],
 ["Pitty","Admirável Chip Novo","Nostálgico para mim, e a gravação dele até hoje é muito boa. Mesmo comparando álbuns lançados recentemente .","27/12/2026"]
 ];
-const UPDATED="28/12/2026";
-const CONFERIDO="28/12/2026";
+const UPDATED="31/12/2026";
+const CONFERIDO="31/12/2026";
 const FILTROS=[["Todos",()=>true],["5★",d=>d[3]===5],["4,5★ ou mais",d=>d[3]>=4.5],["4★ ou mais",d=>d[3]>=4],["Com FLAC",d=>d[4]==="Sim"]];
 let fi=0,q="",aba=0;
 const $=s=>document.querySelector(s), shelf=$("#shelf"), ov=$("#ov"), cv=$("#cv"), info=$("#info");
